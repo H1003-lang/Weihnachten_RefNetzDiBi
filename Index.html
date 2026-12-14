@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtsgruß an das Referentennetzwerk</title>
+<meta name="claude:search" content="Ein digitaler Weihnachtsgruß in Form eines Weihnachtsbaums mit zwölf roten Kugeln. Wer eine Kugel anklickt, öffnet eine Karte mit einem weihnachtlichen Bild, Rilke-Versen, Dankesworten, Affirmationen oder Wünschen für das neue Jahr. Dunkle Winternacht mit fallendem Schnee und goldenem Stern, ähnlich einem Adventskalender.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c231c;--bg2:#08180f;--ink:#f4efe4;--soft:#c9d6cc;--gold:#e8c25a;--red:#c8102e;--card:#fbf7ef;--cardink:#1d2a24}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% 0%,#17402f 0%,var(--bg) 45%,var(--bg2) 100%);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#snow i{position:absolute;top:-10px;background:#fff;border-radius:50%;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,105vh,0)}}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:28px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+header p.kicker{color:var(--gold);font-size:17px;margin:0 0 10px}
+header h1{font-size:clamp(34px,5.4vw,54px)}
+header h1 em{font-style:italic;font-weight:500}
+header p{color:var(--soft);max-width:34em}
+#count{display:inline-block;margin-top:6px;padding:8px 14px;border:1px solid rgba(232,194,90,.45);border-radius:99px;color:var(--gold);font-size:15px}
+#tree{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+.ball{cursor:pointer;transition:transform .25s}
+.ball:hover,.ball:focus-visible{transform:scale(1.15)}
+.ball{transform-box:fill-box;transform-origin:50% 0}
+.ball .ring{opacity:0;transition:opacity .3s}
+.ball.seen .ring{opacity:1}
+.ball:focus{outline:none}
+.ball:focus-visible circle.body{stroke:var(--gold);stroke-width:3}
+.swing{animation:swing 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes swing{50%{transform:rotate(4deg)}}
+.twinkle{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.hint{text-align:center;color:var(--soft);font-size:15px;margin:6px 0 0}
+@media(max-width:820px){main{grid-template-columns:1fr;text-align:center}header p{margin-inline:auto}}
+</style>
+<div id="snow" aria-hidden="true"></div>
+<main>
+  <header>
+    <p class="kicker">Weihnachten 2026</p>
+    <h1>Ein Baum voller <em>Dank</em> für unser Referentennetzwerk</h1>
+    <p>Liebe Referentinnen und Referenten, an diesem Baum hängen zwölf rote Kugeln. Hinter jeder verbirgt sich ein Bild, ein Gedanke, ein Vers von Rainer Maria Rilke oder ein guter Wunsch für euch. Nehmt euch einen ruhigen Moment und öffnet eine nach der anderen.</p>
+    <span id="count">0 von 12 Kugeln geöffnet</span>
+  </header>
+  <div>
+    <svg id="tree" viewBox="0 0 400 540" role="img" aria-label="Weihnachtsbaum mit zwölf roten Kugeln">
+      <defs>
+        <radialGradient id="rb" cx="35%" cy="30%" r="75%">
+          <stop offset="0" stop-color="#ff6b6b"/><stop offset=".35" stop-color="#d61a36"/><stop offset="1" stop-color="#6e0616"/>
+        </radialGradient>
+        <linearGradient id="fir" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2f7a52"/><stop offset="1" stop-color="#14452c"/>
+        </linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="200" cy="505" rx="170" ry="18" fill="#ffffff" opacity=".12"/>
+      <rect x="182" y="455" width="36" height="52" rx="4" fill="#5b3a24"/>
+      <polygon points="200,285 36,470 364,470" fill="url(#fir)"/>
+      <polygon points="200,205 58,385 342,385" fill="url(#fir)"/>
+      <polygon points="200,125 86,290 314,290" fill="url(#fir)"/>
+      <polygon points="200,58 118,195 282,195" fill="url(#fir)"/>
+      <g fill="none" stroke="#e8c25a" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85">
+        <path d="M138 175 Q200 200 268 168"/>
+        <path d="M108 262 Q200 300 300 252"/>
+        <path d="M80 355 Q200 400 326 345"/>
+        <path d="M56 445 Q200 490 348 435"/>
+      </g>
+      <g id="lights"></g>
+      <circle cx="200" cy="52" r="46" fill="url(#glow)" class="twinkle"/>
+      <polygon points="200,22 208,44 232,44 213,58 220,81 200,67 180,81 187,58 168,44 192,44" fill="#e8c25a" stroke="#fff3c4" stroke-width="1.5"/>
+      <g id="balls"></g>
+    </svg>
+    <p class="hint">Tippt oder klickt auf eine Kugel.</p>
+  </div>
+</main>
+
+<style>
+dialog{border:0;padding:0;border-radius:18px;max-width:560px;width:calc(100% - 28px);background:var(--card);color:var(--cardink);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(4,14,9,.72);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.scene svg{display:block;width:100%;height:auto;border-radius:18px 18px 0 0}
+.body{padding:22px 26px 24px;max-height:60vh;overflow:auto}
+.tag{color:var(--red);font-weight:600;font-size:14px;margin:0 0 6px}
+dialog h2{font-size:clamp(24px,4vw,30px);margin-bottom:12px}
+.poem{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:18px;line-height:1.55;white-space:pre-line;margin:0 0 10px;padding-left:14px;border-left:3px solid var(--gold)}
+.src{font-size:13px;color:#5d6b63;margin:0 0 12px}
+.body p{margin:0 0 12px}
+.aff{list-style:none;padding:0;margin:0 0 12px}
+.aff li{padding:8px 12px;margin-bottom:6px;background:#f1e8d6;border-radius:10px}
+.aff li::before{content:"✦ ";color:var(--red)}
+.nav{display:flex;gap:10px;justify-content:space-between;padding:0 26px 22px;flex-wrap:wrap}
+.nav button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--cardink);background:transparent;color:var(--cardink);cursor:pointer}
+.nav button.main{background:var(--red);border-color:var(--red);color:#fff}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="scene" id="ds"></div>
+  <div class="body">
+    <p class="tag" id="dk"></p>
+    <h2 id="dt"></h2>
+    <div id="dc"></div>
+  </div>
+  <div class="nav">
+    <button id="prev" type="button">Vorherige Kugel</button>
+    <button id="next" type="button">Nächste Kugel</button>
+    <button id="close" type="button" class="main">Zurück zum Baum</button>
+  </div>
+</dialog>
+
+<style>
+footer{position:relative;z-index:1;text-align:center;padding:10px 18px 48px;color:var(--soft)}
+footer .sig{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:24px;color:var(--gold);margin:4px 0 0}
+</style>
+<footer>
+  <p>Von Herzen danke für euer Engagement im Jahr 2026.</p>
+  <p class="sig">Eure Hedi Fraas und Marcus Hausladen</p>
+</footer>
+
+<script>
+{
+const S = {
+ sky:(a,b)=>`<defs><linearGradient id="s${a.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="170" fill="url(#s${a.slice(1)})"/>`,
+ stars:(n,seed)=>{let s='',x=seed;for(let i=0;i<n;i++){x=(x*9301+49297)%233280;const px=x/233280*320;x=(x*9301+49297)%233280;const py=x/233280*95;s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(i%3?0.8:1.4)}" fill="#fff" opacity="${i%2?.6:.95}"/>`}return s},
+ fir:(x,y,h,c='#1f5e3f')=>`<polygon points="${x},${y-h} ${x-h*.38},${y} ${x+h*.38},${y}" fill="${c}"/><polygon points="${x},${y-h} ${x-h*.18},${y-h*.55} ${x+h*.18},${y-h*.55}" fill="#fff" opacity=".85"/>`,
+ flakes:()=>[[40,30],[90,70],[150,20],[210,55],[270,35],[300,90],[20,100],[120,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff" opacity=".8"/>`).join('')
+};
+const wrap=b=>`<svg viewBox="0 0 320 170" aria-hidden="true">${b}</svg>`;
+const scenes={
+ forest:()=>wrap(S.sky('#0d2140','#355f8a')+S.stars(30,7)+`<path d="M0 130 Q160 110 320 132 V170 H0Z" fill="#e9f1f7"/>`+[[40,140,70],[95,135,95],[160,128,110],[225,136,90],[280,142,72]].map(f=>S.fir(...f)).join('')+S.flakes()),
+ night:()=>wrap(S.sky('#070f26','#24365f')+S.stars(70,3)+`<circle cx="235" cy="38" r="22" fill="url(#g1)"/><defs><radialGradient id="g1"><stop offset="0" stop-color="#fff8d6"/><stop offset="1" stop-color="#fff8d6" stop-opacity="0"/></radialGradient></defs><polygon points="235,22 239,34 251,38 239,42 235,54 231,42 219,38 231,34" fill="#fff6c8"/><path d="M0 140 Q80 112 160 135 T320 128 V170 H0Z" fill="#c7d3e4"/><path d="M0 155 Q120 138 320 152 V170 H0Z" fill="#eef3fa"/>`),
+ candle:()=>wrap(S.sky('#2a1408','#120804')+`<defs><radialGradient id="cg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><circle cx="160" cy="62" r="70" fill="url(#cg)"/><rect x="142" y="78" width="36" height="80" rx="4" fill="#c8102e"/><rect x="142" y="78" width="10" height="80" fill="#fff" opacity=".15"/><path d="M160 40 Q172 58 160 74 Q148 58 160 40Z" fill="#ffcf4d"/><path d="M160 52 Q166 62 160 72 Q154 62 160 52Z" fill="#fff6d6"/><path d="M80 158 Q100 140 120 158 M200 158 Q220 138 245 158" stroke="#2f6b46" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="112" cy="148" r="6" fill="#c8102e"/><circle cx="232" cy="146" r="6" fill="#e8c25a"/>`),
+ gift:()=>wrap(S.sky('#163c2c','#0b2219')+S.flakes()+`<rect x="105" y="78" width="110" height="80" rx="6" fill="#c8102e"/><rect x="98" y="62" width="124" height="24" rx="5" fill="#a10c24"/><rect x="152" y="62" width="16" height="96" fill="#e8c25a"/><path d="M160 62 C130 30 112 55 160 62 C208 55 190 30 160 62Z" fill="none" stroke="#e8c25a" stroke-width="7"/><rect x="0" y="158" width="320" height="12" fill="#e9f1f7"/>`),
+ heart:()=>wrap(S.sky('#3b0b16','#170409')+S.stars(25,11)+`<path d="M160 145 C70 90 95 30 140 40 C152 43 158 52 160 58 C162 52 168 43 180 40 C225 30 250 90 160 145Z" fill="#c8102e" stroke="#e8c25a" stroke-width="3"/><path d="M128 58 Q122 70 130 82" stroke="#fff" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>`),
+ house:()=>wrap(S.sky('#0b1a35','#2d4a74')+S.stars(40,19)+`<path d="M0 128 Q160 116 320 128 V170 H0Z" fill="#eef3fa"/><rect x="118" y="80" width="90" height="62" fill="#6b3c26"/><polygon points="108,84 163,40 218,84" fill="#fff"/><rect x="135" y="98" width="24" height="22" fill="#ffd27a"/><rect x="170" y="98" width="24" height="22" fill="#ffd27a"/><rect x="150" y="122" width="22" height="20" fill="#3a2014"/><rect x="186" y="50" width="12" height="22" fill="#6b3c26"/>`+S.fir(60,140,70)+S.fir(262,142,64)),
+ flake:()=>wrap(S.sky('#16365e','#5b8bbb')+S.stars(20,23)+`<g transform="translate(160 85)" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none">${[0,60,120].map(r=>`<g transform="rotate(${r})"><line x1="0" y1="-60" x2="0" y2="60"/><path d="M-14 -46 L0 -34 L14 -46 M-14 46 L0 34 L14 46"/></g>`).join('')}</g><circle cx="160" cy="85" r="8" fill="#fff"/>`),
+ sunrise:()=>wrap(S.sky('#f6b26b','#fde6c3')+`<circle cx="160" cy="118" r="42" fill="#ffd166"/><g stroke="#ffd166" stroke-width="4" stroke-linecap="round">${[-60,-35,-12,12,35,60].map(a=>{const r=a*Math.PI/180;return `<line x1="${160+Math.sin(r)*55}" y1="${118-Math.cos(r)*55}" x2="${160+Math.sin(r)*75}" y2="${118-Math.cos(r)*75}"/>`}).join('')}</g><path d="M0 125 Q90 100 170 128 T320 118 V170 H0Z" fill="#2f6b46"/><path d="M0 150 Q140 128 320 146 V170 H0Z" fill="#1f5e3f"/>`),
+ fireworks:()=>wrap(S.sky('#0a0f2b','#1d2350')+S.stars(30,31)+[[90,60,'#e8c25a'],[220,50,'#ff5470'],[160,95,'#9ee6ff']].map(([x,y,c])=>`<g stroke="${c}" stroke-width="3" stroke-linecap="round">${Array.from({length:12},(_,i)=>{const r=i*30*Math.PI/180;return `<line x1="${x+Math.cos(r)*10}" y1="${y+Math.sin(r)*10}" x2="${x+Math.cos(r)*32}" y2="${y+Math.sin(r)*32}"/>`}).join('')}</g>`).join('')+`<text x="160" y="160" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="30" fill="#fff">2027</text>`),
+ tea:()=>wrap(S.sky('#3a2417','#1b100a')+`<path d="M130 40 q-10 -14 0 -26 M160 44 q-10 -16 0 -30 M190 40 q-10 -14 0 -26" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/><path d="M110 60 H210 V120 Q210 150 160 150 Q110 150 110 120Z" fill="#c8102e"/><path d="M210 75 Q240 78 238 98 Q236 116 210 112" stroke="#c8102e" stroke-width="9" fill="none"/><ellipse cx="160" cy="157" rx="78" ry="8" fill="#e8c25a"/>`+[[60,135],[262,140],[48,95]].map(([x,y])=>`<polygon points="${x},${y-12} ${x+4},${y-4} ${x+12},${y-3} ${x+6},${y+3} ${x+8},${y+12} ${x},${y+7} ${x-8},${y+12} ${x-6},${y+3} ${x-12},${y-3} ${x-4},${y-4}" fill="#d9a24b"/>`).join('')),
+ branch:()=>wrap(S.sky('#0f2a22','#1c4a36')+S.flakes()+`<path d="M0 40 Q160 60 320 30" stroke="#5b3a24" stroke-width="6" fill="none"/>`+Array.from({length:22},(_,i)=>{const x=i*15;const y=40+Math.sin(i/22*Math.PI)*16;return `<line x1="${x}" y1="${y}" x2="${x+10}" y2="${y+18}" stroke="#2f7a52" stroke-width="4"/><line x1="${x}" y1="${y}" x2="${x+10}" y2="${y-14}" stroke="#2f7a52" stroke-width="4"/>`}).join('')+`<line x1="160" y1="56" x2="160" y2="82" stroke="#e8c25a" stroke-width="2"/><rect x="152" y="80" width="16" height="10" rx="2" fill="#e8c25a"/><circle cx="160" cy="118" r="30" fill="url(#rbs)"/><defs><radialGradient id="rbs" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff6b6b"/><stop offset=".35" stop-color="#d61a36"/><stop offset="1" stop-color="#6e0616"/></radialGradient></defs>`),
+ shooting:()=>wrap(S.sky('#081430','#2b3f6e')+S.stars(55,41)+`<defs><linearGradient id="tail" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff6c8"/></linearGradient></defs><path d="M60 110 L230 40" stroke="url(#tail)" stroke-width="4" stroke-linecap="round"/><polygon points="236,26 241,37 253,38 244,46 247,58 236,51 225,58 228,46 219,38 231,37" fill="#fff6c8"/><path d="M0 145 Q160 125 320 145 V170 H0Z" fill="#dfe8f2"/>`)
+};
+
+const items=[
+ {img:'forest',tag:'Rilke · Advent',title:'Es treibt der Wind im Winterwalde',html:`<p class="poem">Es treibt der Wind im Winterwalde
+die Flockenherde wie ein Hirt,
+und manche Tanne ahnt, wie balde
+sie fromm und lichterheilig wird,
+und lauscht hinaus. Den weißen Wegen
+streckt sie die Zweige hin – bereit,
+und wehrt dem Wind und wächst entgegen
+der einen Nacht der Herrlichkeit.</p><p class="src">Rainer Maria Rilke, „Advent“, aus der Sammlung „Advent“ (1898)</p><p>Wie diese Tanne streckt auch ihr euch Jahr für Jahr den Menschen entgegen, die von euch lernen. Bereit, offen und voller Licht.</p>`},
+ {img:'heart',tag:'Danke',title:'Danke für euer Wissen und eure Zeit',html:`<p>Hinter jeder Fortbildung stehen Stunden der Vorbereitung, kluge Ideen und viel Herzblut. Ihr habt euer Wissen geteilt, Kolleginnen und Kollegen ermutigt und Schulen ein Stück weitergebracht.</p><p>Dafür sagen wir von Herzen: <strong>Danke.</strong> Unser Referentennetzwerk lebt von Menschen wie euch.</p>`},
+ {img:'night',tag:'Rilke · Weihnachtsgedicht',title:'Es gibt so wunderweiße Nächte',html:`<p class="poem">Es gibt so wunderweiße Nächte,
+drin alle Dinge Silber sind.
+Da schimmert mancher Stern so lind,
+als ob er fromme Hirten brächte
+zu einem neuen Jesuskind.</p><p class="src">Rainer Maria Rilke, „Es gibt so wunderweiße Nächte“ (erste Strophe)</p><p>Möge euch diese Weihnachtszeit solche silbernen Nächte schenken: still, hell und voller Staunen.</p>`},
+ {img:'flake',tag:'Affirmationen',title:'Was ich mir heute sagen darf',html:`<ul class="aff"><li>Ich darf stolz sein auf das, was ich in diesem Jahr bewegt habe.</li><li>Mein Wissen macht einen Unterschied für andere.</li><li>Ich bin genau richtig, so wie ich bin.</li><li>Ich darf jetzt zur Ruhe kommen. Die Arbeit hat Zeit.</li></ul><p>Wie jede Schneeflocke einzigartig ist, so ist auch euer Beitrag zu unserem Netzwerk unverwechselbar.</p>`},
+ {img:'candle',tag:'Ein Gedanke',title:'Ein Licht, das weiterleuchtet',html:`<p>Eine einzige Kerze verliert nichts von ihrem Licht, wenn sie eine andere entzündet. Genau das tut ihr, wenn ihr euer Wissen weitergebt: Das Licht wird mehr, nicht weniger.</p><p>Wir wünschen euch, dass ihr in diesen Tagen selbst Licht empfangen dürft, von den Menschen, die euch nahe sind.</p>`},
+ {img:'house',tag:'Danke',title:'Ein Netzwerk, das trägt',html:`<p>Ein gutes Netzwerk ist wie ein warmes Haus in einer Winternacht: Man weiß, dass dort Licht brennt und jemand die Tür öffnet.</p><p>Danke für eure Verlässlichkeit, eure Flexibilität bei kurzfristigen Anfragen, eure kollegiale Unterstützung und jede gute Idee, die ihr in unsere gemeinsame Arbeit eingebracht habt.</p>`},
+ {img:'gift',tag:'Wünsche',title:'Zeit als Geschenk',html:`<p>Das schönste Geschenk in diesen Tagen ist vielleicht keines, das man einpacken kann: Zeit.</p><p>Zeit für die Familie und für Freundschaften. Zeit für ein gutes Buch und lange Spaziergänge. Zeit, in der keine Präsentation vorbereitet werden muss.</p><p>Gönnt euch diese Zeit. Ihr habt sie euch verdient.</p>`},
+ {img:'tea',tag:'Affirmationen',title:'Ruhe und Kraft',html:`<ul class="aff"><li>Ich gönne mir Pausen, ohne mich zu rechtfertigen.</li><li>In der Stille sammle ich neue Kraft.</li><li>Ich bin dankbar für die kleinen Momente dieses Tages.</li><li>Ich achte auf mich, damit ich für andere da sein kann.</li></ul>`},
+ {img:'branch',tag:'Ein Gedanke',title:'Was bleibt vom Jahr',html:`<p>Schaut einen Moment zurück: Welcher Moment in einer Fortbildung hat euch berührt? Welche Rückmeldung hat euch gefreut? Welches Gespräch hat euch etwas geschenkt?</p><p>Diese Momente sind wie Kugeln an einem Baum. Einzeln schön, zusammen ein ganzes Jahr voller Glanz.</p>`},
+ {img:'sunrise',tag:'Rilke · Zum neuen Jahr',title:'Ein Jahr, neu und unberührt',html:`<p class="poem">Und nun wollen wir glauben an ein langes Jahr, das uns gegeben ist, neu, unberührt, voll nie gewesener Dinge …</p><p class="src">Rainer Maria Rilke, Brief an Clara Rilke, 1. Januar 1907</p><p>Möge 2027 für euch ein solches Jahr werden: offen für Neues und reich an guten Begegnungen.</p>`},
+ {img:'fireworks',tag:'Wünsche für 2027',title:'Alles Gute für das neue Jahr',html:`<ul class="aff"><li>Gesundheit und Gelassenheit</li><li>Freude an Ihrer Arbeit und an den Menschen, die euch begegnen</li><li>Fortbildungen, die gelingen und lange nachwirken</li><li>Mut für neue Ideen und Kraft für das, was ansteht</li><li>Viele Momente, in denen ihr spürt: Das hat sich gelohnt</li></ul>`},
+ {img:'shooting',tag:'Affirmationen · Zum Schluss',title:'Ich gehe zuversichtlich ins neue Jahr',html:`<ul class="aff"><li>Ich vertraue darauf, dass das Gute wächst.</li><li>Ich bin Teil von etwas, das größer ist als ich.</li><li>Jeder neue Tag bringt neue Möglichkeiten.</li><li>Ich bin dankbar, und ich bin bereit.</li></ul><p>Frohe Weihnachten und ein gesegnetes, glückliches neues Jahr!<br><em>Eure Hedi Fraas und Marcus Hausladen</em></p>`}
+];
+
+const pos=[[200,152],[160,228],[244,224],[136,302],[204,316],[272,300],[108,382],[178,398],[244,396],[306,378],[128,458],[272,458]];
+const seen=new Set();
+const ballsG=document.getElementById('balls');
+ballsG.innerHTML=pos.map(([x,y],i)=>`<g class="ball" data-i="${i}" tabindex="0" role="button" aria-label="Kugel ${i+1} öffnen"><g class="swing" style="animation-delay:${(i%5)*-.7}s"><line x1="${x}" y1="${y-26}" x2="${x}" y2="${y-18}" stroke="#e8c25a" stroke-width="1.5"/><rect x="${x-5}" y="${y-21}" width="10" height="6" rx="1.5" fill="#e8c25a"/><circle class="body" cx="${x}" cy="${y}" r="17" fill="url(#rb)"/><circle class="ring" cx="${x}" cy="${y}" r="21" fill="none" stroke="#e8c25a" stroke-width="2"/><ellipse cx="${x-6}" cy="${y-7}" rx="5" ry="3" fill="#fff" opacity=".55" transform="rotate(-30 ${x-6} ${y-7})"/></g></g>`).join('');
+
+const lights=[[150,180],[232,184],[120,270],[200,282],[282,266],[90,362],[160,375],[240,375],[318,352],[70,452],[200,470],[330,446]];
+document.getElementById('lights').innerHTML=lights.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#ffe59a" class="twinkle" style="animation-delay:${i*-.35}s"/>`).join('');
+
+const dlg=document.getElementById('dlg'),count=document.getElementById('count');
+let cur=0;
+function show(i){
+  cur=(i+12)%12;const it=items[cur];
+  document.getElementById('ds').innerHTML=scenes[it.img]();
+  document.getElementById('dk').textContent=`Kugel ${cur+1} von 12 · ${it.tag}`;
+  document.getElementById('dt').textContent=it.title;
+  document.getElementById('dc').innerHTML=it.html;
+  seen.add(cur);
+  ballsG.querySelector(`[data-i="${cur}"]`).classList.add('seen');
+  count.textContent=seen.size===12?'Alle 12 Kugeln geöffnet. Frohe Weihnachten!':`${seen.size} von 12 Kugeln geöffnet`;
+  try{localStorage.setItem('rn-xmas-seen',JSON.stringify([...seen]))}catch(e){}
+  if(!dlg.open)dlg.showModal();
+  dlg.querySelector('.body').scrollTop=0;
+}
+try{(JSON.parse(localStorage.getItem('rn-xmas-seen'))||[]).forEach(i=>{seen.add(i);ballsG.querySelector(`[data-i="${i}"]`)?.classList.add('seen')});if(seen.size)count.textContent=`${seen.size} von 12 Kugeln geöffnet`}catch(e){}
+
+ballsG.addEventListener('click',e=>{const b=e.target.closest('.ball');if(b)show(+b.dataset.i)});
+ballsG.addEventListener('keydown',e=>{const b=e.target.closest('.ball');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+b.dataset.i)}});
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+
+const snow=document.getElementById('snow');
+snow.innerHTML=Array.from({length:60},(_,i)=>{const s=(i%4)+2;return `<i style="left:${(i*37)%100}%;width:${s}px;height:${s}px;animation-duration:${8+(i%7)*2}s;animation-delay:${-(i*1.3)%14}s"></i>`}).join('');
+}
+</script>
+</body>
+</html>
